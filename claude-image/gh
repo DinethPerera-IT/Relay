@@ -1,0 +1,3 @@
+#!/bin/sh
+# Pinned GitHub CLI, authenticated only with GH_CODE_TOKEN (never a stored gh login).
+GH_TOKEN="${GH_CODE_TOKEN:-}" GH_CONFIG_DIR=/tmp/gh-config exec /opt/gh/bin/gh "$@"

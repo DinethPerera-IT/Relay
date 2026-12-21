@@ -1,0 +1,11 @@
+# Identity for commits Claude Code makes in the container: my GitHub noreply address. Use your own.
+[credential "https://github.com"]
+	helper =
+	helper = ghcode
+[user]
+	name = DinethPerera-IT
+	email = 85171527+DinethPerera-IT@users.noreply.github.com
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = true

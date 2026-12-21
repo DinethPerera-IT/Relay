@@ -1,0 +1,36 @@
+# Copy to docker-compose.yml, then: docker compose config --quiet  (quiet: don't print .env values)
+services:
+  hermes:
+    # Hermes v0.23.2 (pinned by digest) + Claude Code 2.1.353 + gh. See claude-image/Dockerfile.
+    image: hermes-agent-claude:0.23.2-cc2.1.353
+    build: ./claude-image
+    container_name: hermes
+    command: gateway run
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - TZ=Pacific/Auckland
+      - HERMES_DASHBOARD=1
+    ports:
+      - "127.0.0.1:9119:9119"   # dashboard, host localhost only (reach it over Tailscale Serve or an SSH tunnel)
+    volumes:
+      - ./data:/opt/data                      # agent state: config, profiles, memory, sessions (owned by UID 10000, mode 700)
+      - ./notes:/opt/data/notes               # shared markdown notes; inside HERMES_WRITE_SAFE_ROOT. NOT "vault" (reserved by Hermes)
+      - ./coding-rules:/opt/coding-rules:ro   # coding rules only; /etc/claude-code/CLAUDE.md links here (scripts/sync-coding-rules.sh checks it)
+    mem_limit: 3g
+    cpus: 1.0
+    pids_limit: 256
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - hermes_net
+      - mcp_internal   # reaches homelab-mcp only (internal network owned by the homelab-mcp repo)
+    # Only the dashboard port, bound to localhost. No docker.sock, no privileged, no network_mode: host.
+
+networks:
+  hermes_net:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: br-hermes   # fixed name, so the host firewall (nftables) can match it
+  mcp_internal:
+    external: true   # created by homelab-mcp (docker compose up there first)

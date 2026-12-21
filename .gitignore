@@ -1,0 +1,12 @@
+# Secrets and agent state never go in git
+.env
+.env.*
+!.env.example
+data/
+notes/
+agent-history/
+backups/
+logs/
+*.bak-*
+docker-compose.yml
+__pycache__/

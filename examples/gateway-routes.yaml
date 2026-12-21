@@ -1,0 +1,15 @@
+# Excerpt of the DEFAULT profile's data/config.yaml: which Discord channel goes to which profile.
+# One container, one bot; the gateway serves every profile (it rescans profiles/ every 30 s).
+# Channels without a route (#hermes, #research, #homelab, #ai-digest) and all cron jobs use "default".
+# The channel IDs must also be in DISCORD_ALLOWED_CHANNELS (and DISCORD_FREE_RESPONSE_CHANNELS
+# to answer without an @mention): add them with scripts/add-env-id.sh.
+gateway:
+  profile_routes:
+    - name: auto-channel
+      platform: discord
+      chat_id: "<AUTO_CHANNEL_ID>"
+      profile: auto
+    - name: code-channel
+      platform: discord
+      chat_id: "<CODE_CHANNEL_ID>"
+      profile: code
