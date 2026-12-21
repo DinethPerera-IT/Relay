@@ -24,6 +24,8 @@ in [`docs/`](docs/README.md): **What is it · How does it work · What went wron
 Relay is this repo: the image, policy files, helper scripts, sanitised config examples and the write-ups that tie
 them together.
 
+Relay is the updated version of my first setup, [Homelab-hermes](https://github.com/DinethPerera-IT/Homelab-hermes).
+
 ## How does it work
 
 ```mermaid
